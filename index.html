@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus OS — Your Whole Campus in One Tap</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060B1E',
+                            900: '#0B1332',
+                            800: '#131F4E',
+                            700: '#1E2F6F',
+                        },
+                        brand: {
+                            blue: '#3B82F6',
+                            indigo: '#4F46E5',
+                            purple: '#7C3AED',
+                        }
+                    },
+                    boxShadow: {
+                        'glow': '0 0 40px -10px rgba(79, 70, 229, 0.35)',
+                        'card': '0 10px 30px -10px rgba(11, 19, 50, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.18) 0%, transparent 45%),
+                        radial-gradient(circle at 15% 80%, rgba(59, 130, 246, 0.18) 0%, transparent 45%),
+                        linear-gradient(135deg, #060B1E 0%, #0B1332 55%, #131F4E 100%);
+        }
+        .phone-float {
+            animation: float 5s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        /* Custom Range Slider */
+        input[type="range"] {
+            accent-color: #4F46E5;
+        }
+        .modal-backdrop {
+            background: rgba(6, 11, 30, 0.65);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- ======================== NAVIGATION ======================== -->
+    <header class="fixed top-0 inset-x-0 z-50 glass border-b border-slate-200/70 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 via-brand-indigo to-brand-purple flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-extrabold text-xl tracking-tight text-navy-900">Campus<span class="text-brand-indigo">OS</span></span>
+                        <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Super-App</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#problems" class="hover:text-brand-indigo transition">Problems</a>
+                    <a href="#solutions" class="hover:text-brand-indigo transition">Services</a>
+                    <a href="#why" class="hover:text-brand-indigo transition">Why Us</a>
+                    <a href="#marketing" class="hover:text-brand-indigo transition">Growth</a>
+                    <a href="#pricing" class="hover:text-brand-indigo transition">Pricing</a>
+                    <a href="#revenue" class="hover:text-brand-indigo transition">Business Model</a>
+                    <a href="#contact" class="hover:text-brand-indigo transition">Contact</a>
+                </nav>
+
+                <!-- Desktop CTAs -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="https://campus-os-sooty.vercel.app" target="_blank" rel="noopener noreferrer"
+                       class="px-4 py-2 text-sm font-semibold text-navy-900 border border-slate-300 rounded-xl hover:border-brand-indigo hover:text-brand-indigo transition">
+                        Live Demo
+                    </a>
+                    <a href="#pricing"
+                       class="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-brand-indigo to-brand-purple rounded-xl shadow-md hover:shadow-lg hover:opacity-95 transition">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl text-navy-900 hover:bg-slate-100 transition">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#problems" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-brand-indigo">Problems</a>
+            <a href="#solutions" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-brand-indigo">Services</a>
+            <a href="#why" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-brand-indigo">Why Campus OS</a>
+            <a href="#marketing" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-brand-indigo">Marketing Strategy</a>
+            <a href="#pricing" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-brand-indigo">Pricing & Savings</a>
+            <a href="#revenue" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-brand-indigo">Revenue Model</a>
+            <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-brand-indigo">Contact Us</a>
+            <div class="pt-3 flex flex-col gap-2">
+                <a href="https://campus-os-sooty.vercel.app" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center px-4 py-3 text-sm font-semibold text-navy-900 border border-slate-300 rounded-xl">
+                    Try Live Demo
+                </a>
+                <a href="#pricing" class="mobile-link w-full text-center px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-brand-indigo to-brand-purple rounded-xl">
+                    Get Started Free
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================== HERO SECTION ======================== -->
+    <section id="home" class="hero-gradient text-white pt-28 pb-20 md:pt-36 md:pb-28 relative overflow-hidden">
+        <!-- Decorative Blurs -->
+        <div class="absolute top-20 left-1/4 w-72 h-72 bg-brand-blue/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-brand-purple/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-indigo-200 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Built for College Students (18–25) • Hostel &amp; PG Ready
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                        Campus OS
+                        <span class="block mt-2 bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-300 bg-clip-text text-transparent">
+                            Your Whole Campus in One Tap.
+                        </span>
+                    </h1>
+
+                    <p class="mt-6 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Study, food, laundry, rides, accommodation and career opportunities – everything a student needs in one place.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#solutions"
+                           class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-brand-blue via-brand-indigo to-brand-purple font-bold text-white shadow-glow hover:opacity-95 transition flex items-center justify-center gap-2">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                            Explore Services
+                        </a>
+                        <a href="https://campus-os-sooty.vercel.app" target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/10 border border-white/25 font-bold text-white hover:bg-white/20 transition flex items-center justify-center gap-2">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            Try Campus OS Demo
+                        </a>
+                    </div>
+
+                    <p class="mt-6 text-xs sm:text-sm font-medium text-indigo-200/90 tracking-wide">
+                        “Made for students. Built around your campus. Designed for your pocket.”
+                    </p>
+
+                    <!-- Highlighted Services Chips -->
+                    <div class="mt-8 flex flex-wrap justify-center lg:justify-start gap-2.5">
+                        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5"><i data-lucide="book-open" class="w-3.5 h-3.5 text-blue-300"></i> Notes</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5"><i data-lucide="utensils" class="w-3.5 h-3.5 text-amber-300"></i> Food &amp; Tiffin</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5"><i data-lucide="shirt" class="w-3.5 h-3.5 text-cyan-300"></i> Laundry</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5 text-indigo-300"></i> Printing</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5"><i data-lucide="home" class="w-3.5 h-3.5 text-emerald-300"></i> PG &amp; Rooms</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5"><i data-lucide="bike" class="w-3.5 h-3.5 text-purple-300"></i> Rides</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5"><i data-lucide="briefcase" class="w-3.5 h-3.5 text-pink-300"></i> Jobs &amp; Internships</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5"><i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-orange-300"></i> Marketplace</span>
+                    </div>
+                </div>
+
+                <!-- Right Smartphone Mockup -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="phone-float relative w-full max-w-[310px]">
+                        <!-- Outer Glow -->
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-brand-blue/40 to-brand-purple/40 rounded-[3rem] blur-2xl opacity-70"></div>
+                        <!-- Phone Body -->
+                        <div class="relative bg-slate-900 rounded-[2.6rem] p-3 shadow-2xl border-4 border-slate-700">
+                            <!-- Notch -->
+                            <div class="absolute top-3 left-1/2 -translate-x-1/2 w-24 h-5 bg-slate-900 rounded-b-2xl z-20 flex items-center justify-center">
+                                <div class="w-10 h-1 rounded-full bg-slate-700"></div>
+                            </div>
+                            <!-- Screen -->
+                            <div class="bg-slate-50 rounded-[2rem] overflow-hidden text-navy-900">
+                                <!-- App Header -->
+                                <div class="bg-gradient-to-r from-navy-900 via-brand-indigo to-brand-purple text-white px-4 pt-9 pb-5 rounded-b-3xl">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-[11px] text-indigo-200">Good morning,</p>
+                                            <p class="font-bold text-sm">Aarav • Hostel B</p>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-full bg-white/20 text-[10px] font-bold">Student Plan</span>
+                                    </div>
+                                    <div class="mt-3 bg-white/15 rounded-xl px-3 py-2 flex items-center gap-2 text-xs text-indigo-100">
+                                        <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                                        <span>Search notes, tiffin, PG, rides...</span>
+                                    </div>
+                                </div>
+
+                                <!-- Dashboard Grid -->
+                                <div class="p-4">
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Quick Services</p>
+                                    <div class="grid grid-cols-4 gap-2.5 text-center">
+                                        <button onclick="openServiceModal('Study Notes')" class="p-2 rounded-xl bg-blue-50 hover:bg-blue-100 transition flex flex-col items-center gap-1">
+                                            <i data-lucide="book-open" class="w-4 h-4 text-blue-600"></i>
+                                            <span class="text-[9px] font-semibold text-slate-700">Notes</span>
+                                        </button>
+                                        <button onclick="openServiceModal('Food & Tiffin')" class="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 transition flex flex-col items-center gap-1">
+                                            <i data-lucide="utensils" class="w-4 h-4 text-amber-600"></i>
+                                            <span class="text-[9px] font-semibold text-slate-700">Tiffin</span>
+                                        </button>
+                                        <button onclick="openServiceModal('Laundry')" class="p-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 transition flex flex-col items-center gap-1">
+                                            <i data-lucide="shirt" class="w-4 h-4 text-cyan-600"></i>
+                                            <span class="text-[9px] font-semibold text-slate-700">Laundry</span>
+                                        </button>
+                                        <button onclick="openServiceModal('Printing')" class="p-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 transition flex flex-col items-center gap-1">
+                                            <i data-lucide="printer" class="w-4 h-4 text-indigo-600"></i>
+                                            <span class="text-[9px] font-semibold text-slate-700">Print</span>
+                                        </button>
+                                        <button onclick="openServiceModal('PG & Rooms')" class="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 transition flex flex-col items-center gap-1">
+                                            <i data-lucide="home" class="w-4 h-4 text-emerald-600"></i>
+                                            <span class="text-[9px] font-semibold text-slate-700">PGs</span>
+                                        </button>
+                                        <button onclick="openServiceModal('Rides')" class="p-2 rounded-xl bg-purple-50 hover:bg-purple-100 transition flex flex-col items-center gap-1">
+                                            <i data-lucide="bike" class="w-4 h-4 text-purple-600"></i>
+                                            <span class="text-[9px] font-semibold text-slate-700">Rides</span>
+                                        </button>
+                                        <button onclick="openServiceModal('Internships & Gigs')" class="p-2 rounded-xl bg-pink-50 hover:bg-pink-100 transition flex flex-col items-center gap-1">
+                                            <i data-lucide="briefcase" class="w-4 h-4 text-pink-600"></i>
+                                            <span class="text-[9px] font-semibold text-slate-700">Jobs</span>
+                                        </button>
+                                        <button onclick="openServiceModal('Marketplace')" class="p-2 rounded-xl bg-orange-50 hover:bg-orange-100 transition flex flex-col items-center gap-1">
+                                            <i data-lucide="shopping-bag" class="w-4 h-4 text-orange-600"></i>
+                                            <span class="text-[9px] font-semibold text-slate-700">Market</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- Live Card inside Phone -->
+                                    <div class="mt-4 p-3 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-between">
+                                        <div class="flex items-center gap-2.5">
+                                            <div class="w-8 h-8 rounded-xl bg-indigo-100 text-brand-indigo flex items-center justify-center">
+                                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-[11px] font-bold text-navy-900">Student Plan Active</p>
+                                                <p class="text-[10px] text-slate-500">Save ₹39 every month</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-extrabold text-emerald-600">₹149</span>
+                                    </div>
+
+                                    <!-- Emergency Button inside Phone -->
+                                    <div class="mt-3 p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center gap-1.5 text-rose-600 text-[11px] font-bold">
+                                        <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                                        Emergency Assistance
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== PROBLEM SECTION ======================== -->
+    <section id="problems" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-bold uppercase tracking-wider mb-3">The Problem</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">Too Many Chats, Too Little Help.</h2>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                    College life shouldn't mean juggling ten different WhatsApp groups, guessing prices, and missing out on opportunities.
+                </p>
+            </div>
+
+            <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Problem 1 -->
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-brand-indigo/40 hover:shadow-card transition group">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                        <i data-lucide="home" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400">PROBLEM 01</span>
+                    <h3 class="mt-1 text-lg font-bold text-navy-900">Finding Accommodation</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Students depend on seniors and WhatsApp groups to find suitable PGs and rooms. Finding reliable accommodation takes time.
+                    </p>
+                </div>
+
+                <!-- Problem 2 -->
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-brand-indigo/40 hover:shadow-card transition group">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                        <i data-lucide="indian-rupee" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400">PROBLEM 02</span>
+                    <h3 class="mt-1 text-lg font-bold text-navy-900">Unclear Pricing</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Different shops charge different prices, and students often have no reliable reviews or price comparisons.
+                    </p>
+                </div>
+
+                <!-- Problem 3 -->
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-brand-indigo/40 hover:shadow-card transition group">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                        <i data-lucide="package-x" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400">PROBLEM 03</span>
+                    <h3 class="mt-1 text-lg font-bold text-navy-900">Unused Products</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Old books, cycles, lamps and other useful products remain unused because students cannot easily find trusted buyers.
+                    </p>
+                </div>
+
+                <!-- Problem 4 -->
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-brand-indigo/40 hover:shadow-card transition group">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                        <i data-lucide="bell-off" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400">PROBLEM 04</span>
+                    <h3 class="mt-1 text-lg font-bold text-navy-900">Missing Opportunities</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        College events, internships, fests and other important announcements get lost in multiple WhatsApp groups.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== OUR SOLUTION ======================== -->
+    <section id="solutions" class="py-20 md:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-100 text-brand-indigo text-xs font-bold uppercase tracking-wider mb-3">Our Solution</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">One App. Whole Campus Life.</h2>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                    Four dedicated pillars designed to streamline every part of a student's daily routine within a 1–2 km campus radius.
+                </p>
+            </div>
+
+            <div class="mt-14 grid md:grid-cols-2 gap-8">
+                <!-- A. STUDY -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-card flex flex-col justify-between hover:border-blue-400 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-extrabold uppercase tracking-wider">Category A • Study</span>
+                            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-navy-900">Ace Every Semester</h3>
+                        <ul class="mt-5 space-y-3 text-slate-600">
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i> College notes organized by branch &amp; semester</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i> Previous-year question papers (PYQs)</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i> Premium notes bundle for just <strong class="text-navy-900">₹49</strong></li>
+                        </ul>
+                    </div>
+                    <button onclick="openServiceModal('Study')" class="mt-8 w-full py-3 rounded-2xl bg-blue-50 text-blue-700 font-bold hover:bg-blue-600 hover:text-white transition flex items-center justify-center gap-2">
+                        Explore Study <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- B. DAILY LIFE -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-card flex flex-col justify-between hover:border-cyan-400 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full bg-cyan-50 text-cyan-700 text-xs font-extrabold uppercase tracking-wider">Category B • Daily Life</span>
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-100 text-cyan-600 flex items-center justify-center">
+                                <i data-lucide="coffee" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-navy-900">Daily Essentials on Autopilot</h3>
+                        <ul class="mt-5 space-y-3 text-slate-600">
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-600 shrink-0"></i> Laundry services with clear per-kg pricing</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-600 shrink-0"></i> Tiffin and food services near your hostel</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-600 shrink-0"></i> Printing services &amp; doorstep pickup and delivery</li>
+                        </ul>
+                    </div>
+                    <button onclick="openServiceModal('Daily Life')" class="mt-8 w-full py-3 rounded-2xl bg-cyan-50 text-cyan-700 font-bold hover:bg-cyan-600 hover:text-white transition flex items-center justify-center gap-2">
+                        Explore Daily Life <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- C. STAY & MOVE -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-card flex flex-col justify-between hover:border-emerald-400 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold uppercase tracking-wider">Category C • Stay &amp; Move</span>
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-navy-900">Live &amp; Commute Smarter</h3>
+                        <ul class="mt-5 space-y-3 text-slate-600">
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i> Find PG accommodation near campus</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i> Find compatible roommates easily</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i> Affordable student rides starting at <strong class="text-navy-900">₹15</strong></li>
+                        </ul>
+                    </div>
+                    <button onclick="openServiceModal('Stay & Move')" class="mt-8 w-full py-3 rounded-2xl bg-emerald-50 text-emerald-700 font-bold hover:bg-emerald-600 hover:text-white transition flex items-center justify-center gap-2">
+                        Explore Stay &amp; Move <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- D. EARN & GROW -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-card flex flex-col justify-between hover:border-purple-400 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-extrabold uppercase tracking-wider">Category D • Earn &amp; Grow</span>
+                            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center">
+                                <i data-lucide="rocket" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-navy-900">Build Your Career &amp; Save</h3>
+                        <ul class="mt-5 space-y-3 text-slate-600">
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-purple-600 shrink-0"></i> Curated internship opportunities</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-purple-600 shrink-0"></i> Flexible part-time gigs for students</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-purple-600 shrink-0"></i> Buy &amp; sell second-hand books, cycles, lamps &amp; more</li>
+                        </ul>
+                    </div>
+                    <button onclick="openServiceModal('Earn & Grow')" class="mt-8 w-full py-3 rounded-2xl bg-purple-50 text-purple-700 font-bold hover:bg-purple-600 hover:text-white transition flex items-center justify-center gap-2">
+                        Explore Earn &amp; Grow <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== UNIQUE VALUE PROPOSITION ======================== -->
+    <section id="why" class="py-20 md:py-28 bg-navy-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#4F46E5_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-3">Unique Value Proposition</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Why Campus OS?</h2>
+                <p class="mt-4 text-slate-300 text-base sm:text-lg">
+                    Everything is hyper-local, affordable, and built around how students actually live.
+                </p>
+            </div>
+
+            <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center mb-4">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">Save Time</h3>
+                    <p class="mt-2 text-sm text-slate-300 leading-relaxed">All essential student services available through one unified platform.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center mb-4">
+                        <i data-lucide="wallet" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">Save Money</h3>
+                    <p class="mt-2 text-sm text-slate-300 leading-relaxed">Affordable monthly subscriptions and transparent student-friendly pricing.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center mb-4">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">Safe and Trusted</h3>
+                    <p class="mt-2 text-sm text-slate-300 leading-relaxed">Built around verified students and verified local shops around your campus.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-300 flex items-center justify-center mb-4">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">Quick Assistance</h3>
+                    <p class="mt-2 text-sm text-slate-300 leading-relaxed">Dedicated emergency button for faster assistance whenever you need it.</p>
+                </div>
+            </div>
+
+            <!-- USP Highlight Banner -->
+            <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-brand-indigo to-brand-purple shadow-glow text-center">
+                <p class="text-lg sm:text-2xl font-extrabold tracking-tight">
+                    “Designed specifically for student budgets and a short 1–2 km campus radius.”
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== TARGET CUSTOMERS ======================== -->
+    <section class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-50 text-brand-indigo text-xs font-bold uppercase tracking-wider mb-3">Market Segments</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">Who Is Campus OS For?</h2>
+            </div>
+
+            <div class="mt-14 grid md:grid-cols-2 gap-8">
+                <!-- Primary Customers -->
+                <div class="p-8 rounded-3xl bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-100">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-11 h-11 rounded-2xl bg-brand-indigo text-white flex items-center justify-center">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-indigo">Core Audience</span>
+                            <h3 class="text-2xl font-bold text-navy-900">Primary Customers</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-slate-700 font-medium">
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-brand-indigo"></i> College students aged 18–25</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-brand-indigo"></i> Hostel residents</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-brand-indigo"></i> PG residents</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-brand-indigo"></i> Students who use digital payments &amp; seek affordable services</li>
+                    </ul>
+                </div>
+
+                <!-- Secondary Customers -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-11 h-11 rounded-2xl bg-navy-900 text-white flex items-center justify-center">
+                            <i data-lucide="store" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Extended Ecosystem</span>
+                            <h3 class="text-2xl font-bold text-navy-900">Secondary Customers</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-slate-700 font-medium">
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-navy-900"></i> Day scholars commuting to campus</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-navy-900"></i> Teachers and faculty members</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-navy-900"></i> Local shops and service providers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== MARKETING STRATEGY ======================== -->
+    <section id="marketing" class="py-20 md:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-purple-100 text-brand-purple text-xs font-bold uppercase tracking-wider mb-3">Go-To-Market</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">How We Reach Students.</h2>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                    A repeatable four-step campus growth playbook built for organic student adoption.
+                </p>
+            </div>
+
+            <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+                <!-- Step 1 -->
+                <div class="bg-white p-7 rounded-3xl border border-slate-200 shadow-card relative">
+                    <div class="w-10 h-10 rounded-full bg-brand-indigo text-white font-extrabold flex items-center justify-center mb-4">1</div>
+                    <h3 class="text-lg font-bold text-navy-900">Start Small</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Launch at one college first. Offer a free Basic plan to attract initial users and build trust.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white p-7 rounded-3xl border border-slate-200 shadow-card relative">
+                    <div class="w-10 h-10 rounded-full bg-brand-purple text-white font-extrabold flex items-center justify-center mb-4">2</div>
+                    <h3 class="text-lg font-bold text-navy-900">Campus Heroes</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Appoint student ambassadors in hostels and college clubs to champion Campus OS.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white p-7 rounded-3xl border border-slate-200 shadow-card relative">
+                    <div class="w-10 h-10 rounded-full bg-brand-blue text-white font-extrabold flex items-center justify-center mb-4">3</div>
+                    <h3 class="text-lg font-bold text-navy-900">Be Where Students Scroll</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Promote through Instagram, WhatsApp groups, and college club events.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white p-7 rounded-3xl border border-slate-200 shadow-card relative">
+                    <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-extrabold flex items-center justify-center mb-4">4</div>
+                    <h3 class="text-lg font-bold text-navy-900">Friends Bring Friends</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Give <strong class="text-navy-900">₹50 referral credit</strong> for every friend who successfully joins.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== PRICING & SUBSCRIPTION PLANS ======================== -->
+    <section id="pricing" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">Pricing</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">Affordable Plans. More Campus Benefits.</h2>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                    Simple, transparent monthly plans designed for student pockets.
+                </p>
+            </div>
+
+            <div class="mt-14 grid lg:grid-cols-3 gap-8 items-center">
+                <!-- BASIC PLAN -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col">
+                    <h3 class="text-lg font-bold text-navy-900">Basic Plan</h3>
+                    <div class="mt-4 flex items-baseline gap-1">
+                        <span class="text-4xl font-black text-navy-900">₹0</span>
+                        <span class="text-slate-500 font-medium">/ Free</span>
+                    </div>
+                    <p class="mt-2 text-sm text-slate-500">Perfect for getting started on campus.</p>
+                    <ul class="mt-6 space-y-3 text-sm text-slate-700 flex-1">
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i> Access to notes</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i> College events</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i> Lost and Found</li>
+                    </ul>
+                    <button onclick="openPlanModal('Basic Plan', '₹0 / Free')" class="mt-8 w-full py-3.5 rounded-2xl border-2 border-navy-900 text-navy-900 font-bold hover:bg-navy-900 hover:text-white transition">
+                        Get Started Free
+                    </button>
+                </div>
+
+                <!-- STUDENT PLAN (CORE) -->
+                <div class="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-brand-indigo text-white shadow-glow relative border-2 border-indigo-400 transform lg:-translate-y-3">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-brand-blue to-brand-purple text-xs font-extrabold uppercase tracking-wider shadow-md">
+                        Most Popular • Core Plan
+                    </div>
+                    <h3 class="text-xl font-bold">Student Plan</h3>
+                    <div class="mt-4 flex items-baseline gap-1">
+                        <span class="text-5xl font-black">₹149</span>
+                        <span class="text-indigo-200 font-medium">/month</span>
+                    </div>
+                    <p class="mt-2 text-sm text-indigo-200">Save ₹39 every month with our core bundle.</p>
+                    <ul class="mt-6 space-y-3.5 text-sm text-slate-100">
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i> 4 kg laundry</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i> 10 prints</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i> 2 rides</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i> Premium notes included</li>
+                    </ul>
+                    <button onclick="openPlanModal('Student Plan (Core)', '₹149/month')" class="mt-8 w-full py-3.5 rounded-2xl bg-white text-navy-900 font-extrabold hover:bg-indigo-50 transition shadow-lg">
+                        Choose Student Plan
+                    </button>
+                </div>
+
+                <!-- PRO PLAN -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col">
+                    <h3 class="text-lg font-bold text-navy-900">Pro Plan</h3>
+                    <div class="mt-4 flex items-baseline gap-1">
+                        <span class="text-4xl font-black text-navy-900">₹299</span>
+                        <span class="text-slate-500 font-medium">/month</span>
+                    </div>
+                    <p class="mt-2 text-sm text-slate-500">For power users who want double benefits.</p>
+                    <ul class="mt-6 space-y-3 text-sm text-slate-700 flex-1">
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-brand-purple"></i> 8 kg laundry</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-brand-purple"></i> 20 prints</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-brand-purple"></i> 4 rides</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-brand-purple"></i> Fast priority service</li>
+                    </ul>
+                    <button onclick="openPlanModal('Pro Plan', '₹299/month')" class="mt-8 w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-indigo to-brand-purple text-white font-bold hover:opacity-95 transition">
+                        Upgrade to Pro
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== WHY ₹149? – SAVINGS CALCULATOR ======================== -->
+    <section id="calculator" class="py-20 md:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Left: Breakdown Table & Statement -->
+                <div class="lg:col-span-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-100 text-brand-indigo text-xs font-bold uppercase tracking-wider mb-3">Why ₹149?</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">Student Savings Calculator</h2>
+                    <p class="mt-3 text-slate-600">
+                        Compare paying individual local shop prices versus bundling with the Campus OS Student Plan.
+                    </p>
+
+                    <div class="mt-6 bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-card">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-100 text-slate-600 uppercase text-xs font-bold">
+                                <tr>
+                                    <th class="px-6 py-3.5">Service</th>
+                                    <th class="px-6 py-3.5 text-right">Individual Cost</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="px-6 py-3.5 font-medium text-navy-900">Laundry (4 kg)</td><td class="px-6 py-3.5 text-right font-semibold">₹99</td></tr>
+                                <tr><td class="px-6 py-3.5 font-medium text-navy-900">Printing (10 prints)</td><td class="px-6 py-3.5 text-right font-semibold">₹10</td></tr>
+                                <tr><td class="px-6 py-3.5 font-medium text-navy-900">Rides (2 rides)</td><td class="px-6 py-3.5 text-right font-semibold">₹30</td></tr>
+                                <tr><td class="px-6 py-3.5 font-medium text-navy-900">Premium Notes</td><td class="px-6 py-3.5 text-right font-semibold">₹49</td></tr>
+                            </tbody>
+                            <tfoot class="bg-indigo-50/70 font-bold text-navy-900">
+                                <tr>
+                                    <td class="px-6 py-4">Total Individual Cost</td>
+                                    <td class="px-6 py-4 text-right text-rose-600 text-base">₹188</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <p class="mt-5 text-sm text-slate-600 italic leading-relaxed">
+                        “Students save money through affordable bundles, while Campus OS benefits from bulk purchasing arrangements with local shops.”
+                    </p>
+                </div>
+
+                <!-- Right: Interactive Visual Comparison -->
+                <div class="lg:col-span-6">
+                    <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-card">
+                        <h3 class="text-xl font-bold text-navy-900">Interactive Comparison</h3>
+                        <p class="text-sm text-slate-500 mt-1">Slide to see your savings across multiple months or customize usage:</p>
+
+                        <!-- Visual Bar Comparison -->
+                        <div class="mt-6 space-y-5">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1.5">
+                                    <span class="text-slate-700">Individual Shop Cost</span>
+                                    <span id="calc-individual" class="text-rose-600">₹188</span>
+                                </div>
+                                <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden">
+                                    <div id="bar-individual" class="h-full bg-rose-500 rounded-full transition-all duration-300" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1.5">
+                                    <span class="text-navy-900">Campus OS Student Plan</span>
+                                    <span id="calc-plan" class="text-brand-indigo">₹149</span>
+                                </div>
+                                <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden">
+                                    <div id="bar-plan" class="h-full bg-gradient-to-r from-brand-indigo to-brand-purple rounded-full transition-all duration-300" style="width: 79.25%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Months Slider -->
+                        <div class="mt-8 pt-6 border-t border-slate-100">
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="months-slider" class="text-sm font-semibold text-slate-700">Duration (Months):</label>
+                                <span id="months-label" class="px-3 py-1 rounded-full bg-indigo-50 text-brand-indigo text-xs font-extrabold">1 Month</span>
+                            </div>
+                            <input id="months-slider" type="range" min="1" max="12" value="1" class="w-full cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>1 mo</span>
+                                <span>6 mos (1 Sem)</span>
+                                <span>12 mos (1 Yr)</span>
+                            </div>
+                        </div>
+
+                        <!-- Total Savings Highlight -->
+                        <div class="mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Total Student Savings</p>
+                                <p class="text-xs text-emerald-600 mt-0.5">Kept right in your pocket</p>
+                            </div>
+                            <span id="calc-savings" class="text-3xl font-black text-emerald-600">₹39</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== REVENUE MODEL ======================== -->
+    <section id="revenue" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-50 text-brand-indigo text-xs font-bold uppercase tracking-wider mb-3">Business Model</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">How Campus OS Makes Money.</h2>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                    A diversified revenue engine combining predictable subscriptions with high-frequency campus transactions.
+                </p>
+            </div>
+
+            <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Stream 1: Core Subscriptions -->
+                <div class="p-7 rounded-3xl bg-gradient-to-br from-navy-900 to-brand-indigo text-white shadow-card">
+                    <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center mb-5">
+                        <i data-lucide="repeat" class="w-6 h-6 text-blue-200"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-200">Primary Stream</span>
+                    <h3 class="mt-1 text-lg font-bold">Subscriptions</h3>
+                    <p class="mt-2 text-sm text-indigo-100 leading-relaxed">
+                        Recurring monthly revenue generated through our Basic (₹0), Student (₹149), and Pro (₹299) plans.
+                    </p>
+                </div>
+
+                <!-- Stream 2: Vendor Commission -->
+                <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 shadow-card">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mb-5">
+                        <i data-lucide="percent" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Stream 02</span>
+                    <h3 class="mt-1 text-lg font-bold text-navy-900">Vendor Commission</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Earn <strong>10–20% commission</strong> on orders placed with local laundry, tiffin, and printing shops.
+                    </p>
+                </div>
+
+                <!-- Stream 3: Marketplace Fees -->
+                <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 shadow-card">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center mb-5">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Stream 03</span>
+                    <h3 class="mt-1 text-lg font-bold text-navy-900">Marketplace Fees</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Earn small platform fees through second-hand student product transactions on the marketplace.
+                    </p>
+                </div>
+
+                <!-- Stream 4: Brand Partnerships -->
+                <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 shadow-card">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-5">
+                        <i data-lucide="handshake" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Stream 04</span>
+                    <h3 class="mt-1 text-lg font-bold text-navy-900">Brand Partnerships</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Generate income through promotional offers and campus campaigns from local brands.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== TRUST & SAFETY ======================== -->
+    <section class="py-20 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">Trust &amp; Safety</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">Built Around a Trusted Campus Community.</h2>
+            </div>
+
+            <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center">
+                    <i data-lucide="user-check" class="w-7 h-7 text-brand-indigo mx-auto mb-3"></i>
+                    <p class="font-bold text-sm text-navy-900">Verified Student Accounts</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center">
+                    <i data-lucide="badge-check" class="w-7 h-7 text-emerald-600 mx-auto mb-3"></i>
+                    <p class="font-bold text-sm text-navy-900">Verified Local Shops</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center">
+                    <i data-lucide="compass" class="w-7 h-7 text-blue-600 mx-auto mb-3"></i>
+                    <p class="font-bold text-sm text-navy-900">Campus-Focused Services</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center">
+                    <i data-lucide="shield-alert" class="w-7 h-7 text-rose-600 mx-auto mb-3"></i>
+                    <p class="font-bold text-sm text-navy-900">Emergency Assistance Button</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center sm:col-span-2 lg:col-span-1">
+                    <i data-lucide="heart-handshake" class="w-7 h-7 text-purple-600 mx-auto mb-3"></i>
+                    <p class="font-bold text-sm text-navy-900">Student-Friendly Marketplace</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== CALL TO ACTION ======================== -->
+    <section class="py-20 md:py-24 hero-gradient text-white text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <h2 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+                Your Campus. Your Community. One App.
+            </h2>
+            <p class="mt-4 text-lg text-indigo-100 max-w-2xl mx-auto">
+                Make college life easier, smarter and more affordable with Campus OS.
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#solutions" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white text-navy-900 font-bold hover:bg-indigo-50 transition">
+                    Explore Campus OS
+                </a>
+                <a href="https://campus-os-sooty.vercel.app" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-brand-blue to-brand-purple text-white font-bold shadow-glow hover:opacity-95 transition flex items-center justify-center gap-2">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    Try the Live Demo
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/10 border border-white/25 text-white font-bold hover:bg-white/20 transition">
+                    Join the Campus Community
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== CONTACT / ENQUIRY FORM ======================== -->
+    <section id="contact" class="py-20 md:py-28 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-50 text-brand-indigo text-xs font-bold uppercase tracking-wider mb-3">Get In Touch</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">Bring Campus OS to Your College</h2>
+                <p class="mt-3 text-slate-600">Interested in partnering, becoming a Campus Hero, or testing our pilot? Drop us a message.</p>
+            </div>
+
+            <form id="contact-form" class="mt-10 p-8 rounded-3xl bg-slate-50 border border-slate-200 shadow-card space-y-5">
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Name</label>
+                        <input required type="text" placeholder="e.g., Priya Sharma" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-indigo">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address</label>
+                        <input required type="email" placeholder="you@college.edu" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-indigo">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">I am a...</label>
+                    <select class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-indigo">
+                        <option>College Student</option>
+                        <option>Student Ambassador (Campus Hero)</option>
+                        <option>Local Shop / Service Provider</option>
+                        <option>College Faculty / Investor</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Message</label>
+                    <textarea required rows="4" placeholder="Tell us about your campus or how you'd like to collaborate..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-indigo"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-indigo to-brand-purple text-white font-bold shadow-md hover:opacity-95 transition">
+                    Send Enquiry
+                </button>
+                <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium text-center">
+                    Thanks for reaching out! This is a startup demo form — no backend is connected yet.
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ======================== FOOTER ======================== -->
+    <footer class="bg-navy-950 text-slate-400 pt-16 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2.5 text-white">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-indigo to-brand-purple flex items-center justify-center">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-extrabold text-xl tracking-tight">Campus<span class="text-indigo-400">OS</span></span>
+                    </div>
+                    <p class="mt-3 text-sm text-slate-400 max-w-sm">
+                        Your whole campus in one tap. Made for students. Built around your campus. Designed for your pocket.
+                    </p>
+                    <div class="mt-5 flex items-center gap-3">
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-brand-indigo text-white flex items-center justify-center transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-brand-indigo text-white flex items-center justify-center transition"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                        <a href="#" aria-label="Twitter" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-brand-indigo text-white flex items-center justify-center transition"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                        <a href="#" aria-label="Mail" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-brand-indigo text-white flex items-center justify-center transition"><i data-lucide="mail" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navigation</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#why" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#solutions" class="hover:text-white transition">Services</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Startup Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Resources</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#marketing" class="hover:text-white transition">Marketing</a></li>
+                        <li><a href="#revenue" class="hover:text-white transition">Revenue Model</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contact Us</a></li>
+                        <li><a href="https://campus-os-sooty.vercel.app" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition">Live Demo ↗</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 Campus OS. All rights reserved.</p>
+                <p>Startup Concept &amp; Interactive Pitch Website</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================== INTERACTIVE MODAL ======================== -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-slate-200 relative">
+            <button id="close-modal" aria-label="Close" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-navy-900">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-brand-indigo flex items-center justify-center mb-4">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <h3 id="modal-title" class="text-xl font-bold text-navy-900">Service Preview</h3>
+            <p id="modal-body" class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Explore this feature inside our interactive Campus OS live demo.
+            </p>
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                <a href="https://campus-os-sooty.vercel.app" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 text-center py-3 rounded-xl bg-gradient-to-r from-brand-indigo to-brand-purple text-white text-sm font-bold hover:opacity-95 transition">
+                    Open Live Demo ↗
+                </a>
+                <button id="modal-done" class="px-5 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== SCRIPTS ======================== -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Interactive Savings Calculator
+        const slider = document.getElementById('months-slider');
+        const monthsLabel = document.getElementById('months-label');
+        const calcIndividual = document.getElementById('calc-individual');
+        const calcPlan = document.getElementById('calc-plan');
+        const calcSavings = document.getElementById('calc-savings');
+
+        function updateCalculator() {
+            const months = parseInt(slider.value, 10);
+            const individualCost = 188 * months;
+            const planCost = 149 * months;
+            const savings = individualCost - planCost;
+
+            monthsLabel.textContent = months === 1 ? '1 Month' : `${months} Months`;
+            calcIndividual.textContent = `₹${individualCost.toLocaleString('en-IN')}`;
+            calcPlan.textContent = `₹${planCost.toLocaleString('en-IN')}`;
+            calcSavings.textContent = `₹${savings.toLocaleString('en-IN')}`;
+        }
+        slider.addEventListener('input', updateCalculator);
+
+        // Modal Logic
+        const modal = document.getElementById('info-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
+        function openServiceModal(serviceName) {
+            modalTitle.textContent = `${serviceName} — Campus OS`;
+            modalBody.textContent = `Discover how ${serviceName} works inside the Campus OS ecosystem. Click below to launch the interactive live demo.`;
+            modal.classList.remove('hidden');
+        }
+
+        function openPlanModal(planName, price) {
+            modalTitle.textContent = `${planName} (${price})`;
+            modalBody.textContent = `This is a prototype website with no payment backend connected. You can preview the app experience in the live demo below.`;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+        document.getElementById('close-modal').addEventListener('click', closeModal);
+        document.getElementById('modal-done').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Contact Form Demo Handler
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('form-success').classList.remove('hidden');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
